@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordly 단어장</title>
+<style>
+:root{
+  --bg:#f3f5f9; --surface:#fff; --line:#e4e8f0; --text:#151a23; --sub:#6a7384; --faint:#9aa2b2;
+  --pri:#3b5bff; --pri-d:#2c47d6; --pri-t:#e9edff;
+  --ok:#14a36b; --ok-t:#e2f6ed; --warn:#e8890c; --warn-t:#fff1dc; --bad:#e5484d; --bad-t:#fde8e9;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{min-height:100vh}
+.side{position:fixed;top:0;left:0;bottom:0;width:230px;background:var(--surface);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px;z-index:10}
+.brand{font-size:21px;font-weight:800;letter-spacing:-.5px;padding:2px 10px 18px}
+.brand b{color:var(--pri)}
+.nav{display:flex;align-items:center;gap:12px;border:0;background:transparent;padding:11px 12px;border-radius:10px;color:var(--sub);font-weight:600;text-align:left;width:100%}
+.nav:hover{background:var(--bg)}
+.nav.on{background:var(--pri-t);color:var(--pri)}
+.nav .badge{margin-left:auto;background:var(--pri);color:#fff;border-radius:99px;font-size:12px;padding:0 8px;min-width:22px;text-align:center}
+.side .grow{flex:1}
+.sync{font-size:12px;color:var(--sub);padding:10px 12px;border-top:1px solid var(--line);line-height:1.5}
+.sync.bad{color:var(--warn)}
+main{margin-left:230px;padding:34px 38px 80px;max-width:1090px}
+h1{font-size:26px;font-weight:800;letter-spacing:-.6px;margin:0 0 4px}
+h2{font-size:17px;font-weight:700;margin:0 0 12px;letter-spacing:-.3px}
+.lead{color:var(--sub);margin:0 0 22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 1px 2px rgba(20,30,60,.04)}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:1fr 1fr}
+.row{display:flex;gap:10px;align-items:center}
+.wrap{flex-wrap:wrap}
+.sp{flex:1}
+.btn{white-space:nowrap;flex:none;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 16px;font-weight:600;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:hover{border-color:#c9d0de}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.pri:hover{background:var(--pri-d)}
+.btn.bad{color:var(--bad)}
+.btn.sm{padding:5px 11px;font-size:13px;border-radius:8px}
+.btn.lg{padding:14px 26px;font-size:16px;border-radius:12px}
+.btn:disabled{opacity:.45;cursor:default}
+.icon-btn{border:0;background:transparent;color:var(--sub);padding:6px;border-radius:8px;display:inline-flex}
+.icon-btn:hover{background:var(--bg);color:var(--pri)}
+input[type=text],input[type=number],textarea,select{width:100%;font:inherit;color:var(--text);background:#fff;border:1px solid #d5dbe7;border-radius:10px;padding:10px 12px}
+textarea{resize:vertical;min-height:72px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px var(--pri-t)}
+label.l{display:block;font-size:13px;font-weight:600;color:var(--sub);margin:14px 0 5px}
+.hint{font-size:13px;color:var(--sub)}
+.warn{color:var(--warn)}
+.stat{padding:16px 18px}
+.stat .n{font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1.1}
+.stat .t{color:var(--sub);font-size:13px;margin-top:4px}
+.hero{display:flex;align-items:center;gap:20px;padding:26px;background:linear-gradient(135deg,#3b5bff,#5b7bff);color:#fff;border:0;margin-bottom:14px}
+.hero h2{color:#fff;font-size:21px;margin:0 0 4px}
+.hero p{margin:0;opacity:.9}
+.hero .btn{background:#fff;color:var(--pri);border:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 13px;font-size:13px;font-weight:600;color:var(--sub)}
+.chip.on{background:var(--text);border-color:var(--text);color:#fff}
+.chip.sug{border-color:#c6d0ff;color:var(--pri);background:var(--pri-t)}
+.badge2{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700}
+.b-new{background:#eceff5;color:#59627a}.b-learn{background:var(--warn-t);color:var(--warn)}.b-review{background:var(--pri-t);color:var(--pri)}.b-done{background:var(--ok-t);color:var(--ok)}
+.bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:#eceff5}
+.bar i{display:block;height:100%}
+.week{display:flex;gap:10px;align-items:flex-end;height:90px}
+.week div{flex:1;text-align:center;font-size:12px;color:var(--faint)}
+.week i{display:block;background:var(--pri-t);border-radius:6px 6px 2px 2px;margin-bottom:6px;min-height:4px}
+.week i.today{background:var(--pri)}
+.folder-card{display:flex;flex-direction:column;gap:10px}
+.folder-card .nm{font-weight:700;font-size:16px}
+.tabs{display:flex;background:#e9ecf3;border-radius:11px;padding:4px;gap:4px;width:fit-content}
+.tabs button{border:0;background:transparent;padding:7px 16px;border-radius:8px;font-weight:600;color:var(--sub)}
+.tabs button.on{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(20,30,60,.1)}
+.d-word{font-size:30px;font-weight:800;letter-spacing:-.8px}
+.meanings{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:10px}
+.meaning{padding:9px 13px;border-bottom:1px solid var(--line);display:flex;gap:12px;cursor:pointer;font-size:14px}
+.meaning:last-child{border-bottom:0}
+.meaning:hover{background:#fafbfe}
+.meaning.on{background:var(--pri-t)}
+.meaning .p{color:var(--pri);font-weight:700;min-width:62px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.wrow{display:grid;grid-template-columns:28px 1.1fr 1.6fr 90px 96px;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.wrow:hover{background:#fafbfe}
+.wrow .w{font-weight:700;font-size:16px}
+.wrow .pos{color:var(--sub);font-size:12px;font-weight:500;margin-left:6px}
+.wrow .k{font-size:14px;color:#3a4252;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrow .due{font-size:12px;color:var(--sub);text-align:right}
+.wedit{padding:6px 14px 20px;border-bottom:1px solid var(--line);background:#fafbfe}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--pri)}
+.list{padding:0;overflow:hidden}
+.bulk{position:sticky;bottom:14px;margin-top:12px;background:var(--text);color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center}
+.bulk select{width:auto;padding:6px 10px;color:var(--text)}
+.bulk .btn{background:transparent;color:#fff;border-color:#4b5262}
+/* study */
+.studybox{max-width:680px;margin:0 auto}
+.prog{height:6px;background:#e3e7f0;border-radius:99px;overflow:hidden;margin-bottom:8px}
+.prog i{display:block;height:100%;background:var(--pri);transition:width .25s}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:20px;min-height:320px;padding:34px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 6px 24px rgba(30,50,110,.07);cursor:pointer}
+.fcard .tag{position:absolute}
+.fcard .big{font-size:44px;font-weight:800;letter-spacing:-1.2px;line-height:1.15}
+.fcard .ph{color:var(--sub);margin-top:6px}
+.fcard .mean{font-size:30px;font-weight:800;letter-spacing:-.6px}
+.fcard .def{color:var(--sub);margin-top:8px;font-size:14px}
+.fcard .ex{margin-top:18px;font-size:16px;line-height:1.6}
+.fcard .ex2{color:var(--sub);font-size:14px;margin-top:4px}
+mark{background:#ffe9a8;color:inherit;border-radius:3px;padding:0 2px}
+.rate{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.rate button{border:0;border-radius:12px;padding:12px 6px;font-weight:700;display:flex;flex-direction:column;gap:2px;align-items:center}
+.rate small{font-weight:500;opacity:.8;font-size:12px}
+.r1{background:var(--bad-t);color:var(--bad)}.r2{background:var(--warn-t);color:var(--warn)}.r3{background:var(--pri-t);color:var(--pri)}.r4{background:var(--ok-t);color:var(--ok)}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:14px 16px;text-align:left;font-weight:600;font-size:16px}
+.opt:hover{border-color:var(--pri)}
+.opt.right{border-color:var(--ok);background:var(--ok-t)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-t)}
+.res{margin-top:12px;border-radius:12px;padding:12px 14px;font-weight:600}
+.res.ok{background:var(--ok-t);color:var(--ok)} .res.no{background:var(--bad-t);color:var(--bad)}
+.empty{text-align:center;color:var(--sub);padding:44px 10px}
+.empty h1,.empty h2{color:var(--text)}
+.setrow{display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.setrow:last-child{border-bottom:0}
+.setrow .nm{font-weight:600}
+.setrow input[type=number]{width:90px}
+.switch{width:44px;height:26px;border-radius:99px;background:#cfd5e2;border:0;position:relative;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.15s}
+.switch.on{background:var(--pri)} .switch.on::after{left:21px}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--text);color:#fff;padding:11px 20px;border-radius:12px;display:none;z-index:50;font-size:14px;max-width:90vw}
+.skeleton{color:var(--faint)}
+body.locked .app{display:none}
+#login{display:none;min-height:100vh;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#eef1ff,#f6f8fc 60%)}
+body.locked #login{display:flex}
+.lbox{width:100%;max-width:380px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 28px;box-shadow:0 10px 40px rgba(40,60,140,.12)}
+.lbrand{font-size:28px;font-weight:800;letter-spacing:-.6px;text-align:center}.lbrand b{color:var(--pri)}
+.lsub{text-align:center;color:var(--sub);margin:6px 0 22px;font-size:14px}
+.lmsg{min-height:20px;margin:12px 0 4px;font-size:13px;color:var(--bad)}.lmsg.ok{color:var(--ok)}
+@media (max-width:860px){
+  .side{top:auto;width:100%;height:62px;flex-direction:row;border-right:0;border-top:1px solid var(--line);padding:6px 8px;gap:2px}
+  .brand,.side .grow,.sync{display:none}
+  .nav{flex-direction:column;gap:2px;font-size:11px;justify-content:center;align-items:center;padding:4px 0}
+  .nav .badge{position:absolute;margin:0;transform:translate(14px,-12px);font-size:10px;min-width:18px;padding:0 5px}
+  .nav{position:relative}
+  main{margin:0;padding:20px 16px 90px}
+  .g4{grid-template-columns:1fr 1fr}.g3,.g2,.two{grid-template-columns:1fr}
+  .hero{flex-direction:column;align-items:flex-start}
+  .wrow{grid-template-columns:24px 1fr 80px;}
+  .wrow .k{grid-column:2/4;grid-row:2}
+  .wrow .due{display:none}
+  .fcard .big{font-size:36px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <main id="main"></main>
+</div>
+<div id="login"></div>
+<div id="toast"></div>
+
+<script>
+/* ================= 기본 도구 ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const DAY = 86400000;
+const sod = (t = Date.now()) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+const dkey = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const wc = s => (s || '').trim().split(/\s+/).filter(Boolean).length;
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function toast(m, ms = 2400) { const t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', ms); }
+const P = {
+  home: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  plus: 'M12 5v14M5 12h14',
+  book: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5',
+  study: 'M3 7l9-4 9 4-9 4-9-4zM3 12l9 4 9-4M3 17l9 4 9-4',
+  set: 'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4',
+  vol: 'M11 5 6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13',
+  search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3',
+  trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
+  folder: 'M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z'
+};
+const ic = k => `<svg class="i" viewBox="0 0 24 24"><path d="${P[k]}"/></svg>`;
+
+/* ================= 데이터 ================= */
+const KEY2 = 'wordbook.v2', KEY1 = 'myWordBook.v1';
+let DB;
+function defaultDB() { return { v: 2, folders: [{ id: 'f0', name: '내 단어장' }], words: [], settings: { newPerDay: 10, reviewCap: 100, autoSave: false, lastFolder: 'f0' }, log: {}, meta: { lastBackup: 0, lastFileSave: 0, syncedAt: 0, dirty: false, updatedAt: 0, owner: '' } }; }
+function mkWord(o) { return Object.assign({ id: uid(), folderId: 'f0', word: '', phonetic: '', pos: '', ko: '', ex: '', note: '', upd: 0, created: Date.now(), ease: 2.5, interval: 0, due: 0, reps: 0, lapses: 0, state: 'new' }, o); }
+function normalizeDB(d) {
+  const b = defaultDB();
+  d = Object.assign(b, d || {});
+  d.settings = Object.assign(b.settings, d.settings || {});
+  d.meta = Object.assign(b.meta, d.meta || {});
+  if (!Array.isArray(d.folders) || !d.folders.length) d.folders = b.folders;
+  d.words = (d.words || []).map(w => { const n = mkWord(w); delete n.def; delete n.exKo; return n; });
+  const ids = new Set(d.folders.map(f => f.id));
+  d.words.forEach(w => { if (!ids.has(w.folderId)) w.folderId = d.folders[0].id; });
+  if (!ids.has(d.settings.lastFolder)) d.settings.lastFolder = d.folders[0].id;
+  return d;
+}
+function load() {
+  try { const s = localStorage.getItem(KEY2); if (s) return normalizeDB(JSON.parse(s)); } catch (e) {}
+  const db = defaultDB();
+  try {
+    const old = JSON.parse(localStorage.getItem(KEY1) || '[]');
+    old.forEach(o => {
+      const w = mkWord({ word: o.word, phonetic: o.phonetic, pos: o.pos, ko: o.ko, ex: o.ex, created: o.added || Date.now() });
+      if (o.done) { w.state = 'review'; w.interval = 21; w.reps = 4; w.due = sod() + 21 * DAY; }
+      db.words.push(w);
+    });
+    if (old.length) db.migrated = old.length;
+  } catch (e) {}
+  return db;
+}
+DB = load();
+let saveT;
+function persistLocal() { try { localStorage.setItem(KEY2, JSON.stringify(DB)); } catch (e) {} }
+function save() {
+  DB.meta.updatedAt = Date.now(); DB.meta.dirty = true;
+  persistLocal();
+  clearTimeout(saveT); saveT = setTimeout(() => { writeFile(); queueSync(); }, 1200);
+  renderSide();
+}
+
+/* ================= 파일 자동 저장 (File System Access API) ================= */
+let fh = null, syncState = 'none'; // none | ok | need | unsupported | error
+const FSA = typeof window.showSaveFilePicker === 'function';
+function idb() { return new Promise((res, rej) => { const r = indexedDB.open('wordly-handles', 1); r.onupgradeneeded = () => r.result.createObjectStore('h'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function idbGet(k) { const d = await idb(); return new Promise((res, rej) => { const q = d.transaction('h').objectStore('h').get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); }
+async function idbSet(k, v) { const d = await idb(); return new Promise((res, rej) => { const t = d.transaction('h', 'readwrite'); t.objectStore('h').put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error); }); }
+async function idbDel(k) { const d = await idb(); return new Promise(res => { const t = d.transaction('h', 'readwrite'); t.objectStore('h').delete(k); t.oncomplete = res; }); }
+async function initSync() {
+  if (!FSA) { syncState = 'unsupported'; return; }
+  try { fh = await idbGet('file'); } catch (e) { fh = null; }
+  if (fh) { try { syncState = (await fh.queryPermission({ mode: 'readwrite' })) === 'granted' ? 'ok' : 'need'; } catch (e) { syncState = 'error'; } }
+  renderSide(); if (view === 'settings') render();
+}
+async function writeFile() {
+  if (!fh) return;
+  try {
+    if ((await fh.queryPermission({ mode: 'readwrite' })) !== 'granted') { syncState = 'need'; renderSide(); return; }
+    const w = await fh.createWritable(); await w.write(JSON.stringify(DB, null, 2)); await w.close();
+    DB.meta.lastFileSave = Date.now(); syncState = 'ok';
+    try { localStorage.setItem(KEY2, JSON.stringify(DB)); } catch (e) {}
+  } catch (e) { syncState = 'error'; }
+  renderSide(); if (view === 'settings') render();
+}
+async function linkNew() {
+  try {
+    const h = await showSaveFilePicker({ suggestedName: 'my-word-book.json', types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }] });
+    fh = h; await idbSet('file', h); syncState = 'ok'; await writeFile(); toast('이 파일에 자동으로 저장돼요');
+  } catch (e) { if (e.name !== 'AbortError') toast('파일을 연결하지 못했어요'); }
+}
+async function linkExisting() {
+  try {
+    const [h] = await showOpenFilePicker({ types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }] });
+    const data = JSON.parse(await (await h.getFile()).text());
+    if (!data.words) throw new Error('bad');
+    if (DB.words.length && !confirm('이 파일의 내용(' + data.words.length + '개)으로 현재 단어장(' + DB.words.length + '개)을 바꿀까요?\n확인을 누르면 현재 내용은 사라지고, 취소하면 그대로 둬요.')) return;
+    await h.requestPermission({ mode: 'readwrite' });
+    DB = normalizeDB(data); fh = h; await idbSet('file', h); syncState = 'ok'; save(); render(); toast('불러왔고, 이후 변경은 이 파일에 자동 저장돼요');
+  } catch (e) { if (e.name !== 'AbortError') toast('파일을 읽지 못했어요'); }
+}
+async function reauth() { try { if ((await fh.requestPermission({ mode: 'readwrite' })) === 'granted') { syncState = 'ok'; await writeFile(); toast('다시 연결했어요'); } } catch (e) { toast('권한을 받지 못했어요'); } }
+async function unlink() { fh = null; syncState = 'none'; await idbDel('file'); render(); renderSide(); toast('연결을 해제했어요'); }
+
+
+/* ================= 계정 · 동기화 (Supabase, '나의 책장'과 같은 계정) ================= */
+const SBU = 'https://snniejjmbvbenjdygqvf.supabase.co', SBK = 'sb_publishable_-J4DfgN3h5KwkQPZZaYT4Q_XbbOf4ps', SESKEY = 'wordly.session', GUESTKEY = 'wordly.guest';
+let SES = null, GUEST = false;
+try { SES = JSON.parse(localStorage.getItem(SESKEY) || 'null'); GUEST = localStorage.getItem(GUESTKEY) === '1'; } catch (e) {}
+const SYNC = { state: 'idle', at: 0, err: '' };
+async function sbf(path, o = {}) {
+  const h = { apikey: SBK, 'Content-Type': 'application/json' };
+  if (o.token) h.Authorization = 'Bearer ' + o.token;
+  if (o.prefer) h.Prefer = o.prefer;
+  let r;
+  try { r = await fetch(SBU + path, { method: o.method || 'GET', headers: h, body: o.body ? JSON.stringify(o.body) : undefined }); }
+  catch (e) { throw new Error('서버에 연결하지 못했어요. 인터넷을 확인하고 잠시 뒤 다시 시도해 주세요.'); }
+  const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+  if (!r.ok) { const e = new Error((j && (j.msg || j.message || j.error_description || j.error)) || ('오류 ' + r.status)); e.status = r.status; throw e; }
+  return j;
+}
+function saveSes() { try { SES ? localStorage.setItem(SESKEY, JSON.stringify(SES)) : localStorage.removeItem(SESKEY); } catch (e) {} }
+function applyTokens(j) { SES = Object.assign(SES || {}, { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + (j.expires_in || 3600) * 1000, uid: j.user.id, email: j.user.email }); saveSes(); }
+async function tokenOk() {
+  if (!SES) throw new Error('로그인이 필요해요');
+  if (SES.expires_at - Date.now() < 60000) {
+    try { applyTokens(await sbf('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: SES.refresh_token } })); }
+    catch (e) { if (e.status && e.status < 500) { SES = null; saveSes(); showLogin('로그인이 만료됐어요. 다시 로그인해 주세요.'); } throw e; }
+  }
+  return SES.access_token;
+}
+async function doLogin(username, pw) {
+  const email = await sbf('/rest/v1/rpc/get_email_for_username', { method: 'POST', body: { uname: username } });
+  if (!email) throw new Error('아이디를 찾을 수 없어요.');
+  let j;
+  try { j = await sbf('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password: pw } }); }
+  catch (e) { if (/invalid login/i.test(e.message)) throw new Error('비밀번호가 맞지 않아요.'); if (/not confirmed/i.test(e.message)) throw new Error('이메일 인증을 먼저 완료해 주세요.'); throw e; }
+  SES = null; applyTokens(j); SES.username = username;
+  try { const p = await sbf('/rest/v1/profiles?select=username,nickname&id=eq.' + SES.uid, { token: SES.access_token }); if (p && p[0]) { SES.username = p[0].username; SES.nickname = p[0].nickname; } } catch (e) {}
+  saveSes();
+}
+async function doSignup(username, nick, email, pw) {
+  if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) throw new Error('아이디는 영문, 숫자, 밑줄(_)로 3~20자여야 해요.');
+  if (!nick) throw new Error('닉네임을 입력해 주세요.');
+  if (pw.length < 6) throw new Error('비밀번호는 6자 이상이어야 해요.');
+  const ex = await sbf('/rest/v1/profiles?select=id&username=eq.' + encodeURIComponent(username));
+  if (ex && ex.length) throw new Error('이미 사용 중인 아이디예요.');
+  return sbf('/auth/v1/signup', { method: 'POST', body: { email, password: pw, data: { username, nickname: nick } } });
+}
+function mergeDB(a, b) {
+  const out = normalizeDB(JSON.parse(JSON.stringify(a)));
+  const fids = new Set(out.folders.map(f => f.id));
+  b.folders.forEach(f => { if (!fids.has(f.id)) out.folders.push(f); });
+  const idx = new Map(out.words.map((w, i) => [w.word.toLowerCase(), i]));
+  b.words.forEach(w => {
+    const k = w.word.toLowerCase();
+    if (!idx.has(k)) out.words.push(w);
+    else { const i = idx.get(k), l = out.words[i]; if ((w.upd || 0) > (l.upd || 0) || ((w.upd || 0) === (l.upd || 0) && w.reps > l.reps)) out.words[i] = w; }
+  });
+  Object.entries(b.log || {}).forEach(([k, v]) => { const l = out.log[k]; out.log[k] = l ? { n: Math.max(l.n, v.n), r: Math.max(l.r, v.r) } : v; });
+  if ((b.meta.updatedAt || 0) > (a.meta.updatedAt || 0)) out.settings = Object.assign({}, out.settings, b.settings);
+  return normalizeDB(out);
+}
+let syncing = false, syncAgain = false;
+function queueSync() { if (!SES) return; clearTimeout(queueSync.t); queueSync.t = setTimeout(syncNow, 1500); }
+async function syncNow() {
+  if (!SES) return;
+  if (syncing) { syncAgain = true; return; }
+  syncing = true; SYNC.state = 'syncing'; renderSide();
+  let changed = false;
+  try {
+    const tk = await tokenOk();
+    if (DB.meta.owner && DB.meta.owner !== SES.uid && DB.words.length) { DB = defaultDB(); changed = true; }
+    const rows = await sbf('/rest/v1/vocab_data?select=data,updated_at&user_id=eq.' + SES.uid, { token: tk });
+    const rem = rows && rows[0];
+    const last = DB.meta.syncedAt || 0; let push = false;
+    if (!rem) push = true;
+    else {
+      const remAt = new Date(rem.updated_at).getTime(), remote = normalizeDB(rem.data);
+      if (!last || (DB.meta.dirty && remAt > last)) { DB = mergeDB(DB, remote); push = true; changed = true; }
+      else if (remAt > last) { DB = remote; DB.meta.syncedAt = remAt; DB.meta.dirty = false; changed = true; }
+      else if (DB.meta.dirty) push = true;
+    }
+    DB.meta.owner = SES.uid;
+    if (push) {
+      const at = Date.now(); DB.meta.syncedAt = at; DB.meta.dirty = false;
+      await sbf('/rest/v1/vocab_data?on_conflict=user_id', { method: 'POST', token: tk, prefer: 'resolution=merge-duplicates,return=minimal', body: { user_id: SES.uid, data: DB, updated_at: new Date(at).toISOString() } });
+    }
+    persistLocal(); SYNC.state = 'ok'; SYNC.at = Date.now(); SYNC.err = '';
+  } catch (e) {
+    SYNC.state = 'error'; SYNC.err = /vocab_data|relation|schema cache/i.test(e.message) ? '서버에 동기화용 표가 아직 없어요' : e.message;
+  }
+  syncing = false;
+  if (changed && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '') && !document.body.classList.contains('locked') && !(view === 'study' && S)) render(); else renderSide();
+  if (view === 'settings') render();
+  if (syncAgain) { syncAgain = false; queueSync(); }
+}
+const syncText = () => SYNC.state === 'syncing' ? '동기화 중...' : SYNC.state === 'ok' ? new Date(SYNC.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) + ' 동기화됨' : SYNC.state === 'error' ? '동기화 실패: ' + SYNC.err : '동기화 대기 중';
+
+/* 로그인 화면 */
+const LG = { mode: 'login', msg: '', ok: false };
+function showLogin(msg) { LG.msg = msg || ''; LG.ok = false; document.body.classList.add('locked'); rLogin(); }
+function rLogin() {
+  const su = LG.mode === 'signup';
+  $('login').innerHTML = '<div class="lbox"><div class="lbrand">Word<b>ly</b></div><p class="lsub">' + (su ? '독서 앱 \'나의 책장\'과 같은 계정이에요' : '로그인하면 어느 기기에서든 단어장이 이어져요') + '</p>' +
+    '<div class="tabs" style="width:100%;margin-bottom:18px"><button style="flex:1" class="' + (su ? '' : 'on') + '" data-act="lgmode" data-m="login">로그인</button><button style="flex:1" class="' + (su ? 'on' : '') + '" data-act="lgmode" data-m="signup">회원가입</button></div>' +
+    '<label class="l" style="margin-top:0">아이디</label><input type="text" id="lg_u" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="영문, 숫자, 밑줄 3~20자">' +
+    (su ? '<label class="l">닉네임</label><input type="text" id="lg_n" placeholder="화면에 표시돼요"><label class="l">이메일</label><input type="text" id="lg_e" autocomplete="email" placeholder="you@example.com">' : '') +
+    '<label class="l">비밀번호</label><input type="password" id="lg_p" autocomplete="' + (su ? 'new-password' : 'current-password') + '" placeholder="6자 이상" style="width:100%;font:inherit;border:1px solid #d5dbe7;border-radius:10px;padding:10px 12px">' +
+    '<div id="lg_msg" class="lmsg ' + (LG.ok ? 'ok' : '') + '">' + esc(LG.msg) + '</div>' +
+    '<button class="btn pri lg" style="width:100%;margin-top:6px" id="lg_go" data-act="lgsubmit">' + (su ? '가입하기' : '로그인') + '</button>' +
+    '<button class="btn" style="width:100%;margin-top:10px;border-color:transparent;color:var(--sub)" data-act="guest">로그인 없이 이 기기에서만 쓰기</button></div>';
+  const u = $('lg_u'); if (u) u.focus();
+}
+async function lgSubmit() {
+  const g = id => ($(id) ? $(id).value.trim() : ''); const u = g('lg_u'), p = $('lg_p').value;
+  const msg = (t, ok) => { $('lg_msg').textContent = t; $('lg_msg').className = 'lmsg' + (ok ? ' ok' : ''); };
+  if (!u || !p) { msg('아이디와 비밀번호를 입력해 주세요.'); return; }
+  const b = $('lg_go'); b.disabled = true; const old = b.textContent; b.textContent = '처리 중...'; msg('');
+  try {
+    if (LG.mode === 'signup') {
+      const j = await doSignup(u, g('lg_n'), g('lg_e'), p);
+      if (j && j.access_token) { SES = null; applyTokens(j); SES.username = u; SES.nickname = g('lg_n'); saveSes(); enterApp(); return; }
+      LG.mode = 'login'; LG.msg = '가입했어요. 이메일 인증이 켜져 있다면 받은 편지함을 확인한 뒤 로그인해 주세요.'; LG.ok = true; rLogin(); return;
+    }
+    await doLogin(u, p); try { localStorage.removeItem(GUESTKEY); } catch (e) {} GUEST = false; enterApp();
+  } catch (e) { msg(e.message); b.disabled = false; b.textContent = old; }
+}
+function enterApp() { document.body.classList.remove('locked'); view = 'home'; S = null; render(); initSync(); syncNow(); }
+
+/* ================= 학습 일정 (SM-2 변형) ================= */
+const st = w => w.state === 'new' ? 'new' : w.interval >= 21 ? 'done' : w.interval >= 1 ? 'review' : 'learn';
+const STL = { new: '새 단어', learn: '학습 중', review: '복습', done: '외움' };
+const isDue = w => w.state !== 'new' && w.due < sod() + DAY;
+function ivl(w, r) {
+  if (r === 1) return 0;
+  if (r === 2) return w.reps === 0 ? 1 : Math.max(1, Math.round(w.interval * 1.2));
+  if (r === 3) return w.reps === 0 ? 1 : w.reps === 1 ? 3 : Math.max(2, Math.round(w.interval * w.ease));
+  return w.reps === 0 ? 3 : Math.max(4, Math.round(Math.max(w.interval, 1) * w.ease * 1.3));
+}
+const ivlText = d => d === 0 ? '10분' : d < 30 ? d + '일' : d < 365 ? Math.round(d / 30) + '개월' : '1년+';
+function schedule(w, r) {
+  const d = ivl(w, r);
+  if (r === 1) { if (w.state !== 'new') w.lapses++; w.ease = Math.max(1.3, w.ease - 0.2); w.reps = 0; w.interval = 0; w.due = Date.now() + 10 * 60000; w.state = 'learn'; w.upd = Date.now(); return; }
+  if (r === 2) w.ease = Math.max(1.3, w.ease - 0.15);
+  if (r === 4) w.ease = Math.min(3.2, w.ease + 0.15);
+  w.interval = d; w.reps++; w.due = sod() + d * DAY; w.state = 'review'; w.upd = Date.now();
+}
+function queue(scope) {
+  const ws = DB.words.filter(w => scope === 'all' || w.folderId === scope);
+  const due = ws.filter(isDue).sort((a, b) => a.due - b.due).slice(0, DB.settings.reviewCap);
+  const used = (DB.log[dkey()] || {}).n || 0;
+  const left = Math.max(0, DB.settings.newPerDay - used);
+  const nw = ws.filter(w => w.state === 'new').sort((a, b) => a.created - b.created).slice(0, left);
+  return { due, nw };
+}
+function streak() {
+  let n = 0, t = sod();
+  const act = k => { const l = DB.log[k]; return l && (l.n + l.r) > 0; };
+  if (!act(dkey(t))) t -= DAY;
+  while (act(dkey(t))) { n++; t -= DAY; }
+  return n;
+}
+
+/* ================= 외부 사전·번역 API ================= */
+async function getJson(url) { const r = await fetch(url); if (!r.ok) throw new Error(r.status); return r.json(); }
+async function fetchDict(word) {
+  try {
+    const j = await getJson('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(word));
+    const meanings = []; let phonetic = '';
+    for (const e of j) {
+      phonetic = phonetic || e.phonetic || ((e.phonetics || []).find(p => p.text) || {}).text || '';
+      for (const m of e.meanings) for (const d of m.definitions) meanings.push({ pos: m.partOfSpeech, def: d.definition, ex: d.example || '' });
+    }
+    return { phonetic, meanings };
+  } catch (e) { return null; }
+}
+async function translate(text) {
+  try {
+    const j = await getJson('https://api.mymemory.translated.net/get?langpair=en|ko&q=' + encodeURIComponent(text));
+    const main = (j.responseData && j.responseData.translatedText) || '';
+    if (/MYMEMORY WARNING|QUERY LENGTH/i.test(main)) return { main: '', alts: [] };
+    const alts = [];
+    for (const m of (j.matches || [])) {
+      const t = (m.translation || '').trim();
+      if (t && t !== main && !alts.includes(t) && /[가-힣]/.test(t) && t.length < 40 && m.segment.toLowerCase().trim() === text.toLowerCase().trim()) alts.push(t);
+    }
+    return { main, alts: alts.slice(0, 4) };
+  } catch (e) { return { main: '', alts: [] }; }
+}
+async function fetchWikt(word) {
+  try {
+    const j = await getJson('https://en.wiktionary.org/w/api.php?action=parse&prop=wikitext&format=json&origin=*&redirects=1&page=' + encodeURIComponent(word));
+    const wt = '\n' + ((j.parse && j.parse.wikitext && j.parse.wikitext['*']) || '');
+    const en = (wt.split(/\n==English==\n/)[1] || '').split(/\n==[^=]/)[0];
+    const list = [...en.matchAll(/^#+:\s*\{\{(?:ux|usex|uxi)\|en\|([^|}]+)/gm)].map(m => m[1].replace(/'''?/g, '').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/\{\{[^}]*\}\}/g, '').trim()).filter(t => t.length >= 15 && t.length <= 110 && /\s/.test(t));
+    return [...new Set(list)].sort((a, b) => a.length - b.length).slice(0, 4);
+  } catch (e) { return []; }
+}
+async function fetchWiki(word) {
+  try {
+    const j = await getJson('https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=20&srprop=snippet&srsearch=' + encodeURIComponent('"' + word + '"'));
+    const re = new RegExp('[A-Z][^.!?]*?\\b' + reEsc(word).replace(/\\ /g, '\\s+') + '\\b[^.!?]*[.!?]', 'i');
+    const out = [];
+    for (const s of j.query.search) {
+      const t = s.snippet.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#039;/g, "'").replace(/&amp;/g, '&');
+      const m = t.match(re);
+      if (m && /^[A-Z]/.test(m[0]) && m[0].length >= 30 && m[0].length <= 110 && !/[0-9"()\[\]]|\bpp?\.|\bet al\b/.test(m[0]) && m[0].split(/\s+/).length >= 6) out.push(m[0].trim());
+    }
+    return [...new Set(out)].sort((a, b) => Math.abs(a.length - 65) - Math.abs(b.length - 65)).slice(0, 4);
+  } catch (e) { return []; }
+}
+async function lookup(word, customKo) {
+  const [dict, ko] = await Promise.all([fetchDict(word), customKo ? Promise.resolve({ main: customKo, alts: [] }) : translate(word)]);
+  const ms0 = dict ? dict.meanings : [];
+  const ms = [...ms0.filter(m => wc(m.ex) >= 4), ...ms0.filter(m => m.ex && wc(m.ex) < 4), ...ms0.filter(m => !m.ex)];
+  let exList = ms.map(m => m.ex).filter(Boolean), src = '사전';
+  if (!exList.length) { exList = await fetchWikt(word); src = '위키낱말사전'; }
+  if (!exList.length) { exList = await fetchWiki(word); src = '위키백과(다소 어려울 수 있어요)'; }
+  exList = [...exList.filter(x => wc(x) >= 4), ...exList.filter(x => wc(x) < 4)];
+  const m0 = ms[0] || {};
+  const ex = (wc(m0.ex) >= 4 ? m0.ex : exList[0]) || m0.ex || '';
+  const notes = [];
+  if (!dict) notes.push('영어 사전에 없는 표현이라 일부 칸이 비어 있어요.');
+  if (!ko.main) notes.push('한글 뜻을 불러오지 못했어요.');
+  if (!ex) notes.push('예문을 찾지 못했어요. 직접 입력해도 돼요.');
+  else if (!ms0.some(m => m.ex)) notes.push('사전에 예문이 없어서 ' + src + '에서 가져왔어요.');
+  return { word, phonetic: dict ? dict.phonetic : '', meanings: ms, pos: m0.pos || '', ko: ko.main, altKo: ko.alts, ex, exList, notes };
+}
+function speak(t) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.9; speechSynthesis.speak(u); } catch (e) {} }
+const hl = (ex, word) => {
+  const base = reEsc(word.trim()).replace(/\\ /g, '\\s+');
+  const re = new RegExp('\\b(' + base + (/\s/.test(word) ? '' : '\\w*') + ')', 'ig');
+  return esc(ex).replace(new RegExp(re.source.replace(/\\b/, '\\b'), 'ig'), m => '<mark>' + m + '</mark>');
+};
+const blankEx = (ex, word) => {
+  const base = reEsc(word.trim()).replace(/\\ /g, '\\s+');
+  return esc(ex).replace(new RegExp('\\b' + base + (/\s/.test(word) ? '' : '\\w*'), 'ig'), '_____');
+};
+
+/* ================= 화면 상태 ================= */
+let view = 'home';
+const A = { mode: 'one', draft: null, loading: false, recent: [], bulk: null };
+const L = { folder: 'all', status: 'all', sort: 'new', q: '', sel: new Set(), open: null, limit: 80 };
+let S = null; // 학습 세션
+const ST = { scope: 'all', mode: 'card', practice: false };
+
+function renderSide() {
+  const q = queue('all'); const n = q.due.length + q.nw.length;
+  const items = [['home', '홈', 'home'], ['add', '단어 추가', 'plus'], ['lib', '단어장', 'book'], ['study', '학습', 'study'], ['set', '설정', 'set']];
+  let sync = '';
+  if (SES) sync = esc(SES.nickname || SES.username) + '님<br>' + syncText();
+  else if (DB.words.length) {
+    const days = DB.meta.lastBackup ? Math.floor((Date.now() - DB.meta.lastBackup) / DAY) : null;
+    if (syncState === 'ok') sync = '파일 자동 저장 중<br>' + new Date(DB.meta.lastFileSave || Date.now()).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) + ' 저장됨';
+    else if (syncState === 'need') sync = '<span class="warn">파일 저장 권한 필요<br>설정에서 다시 연결해 주세요</span>';
+    else sync = days === null ? '<span class="warn">백업 파일이 없어요<br>설정에서 파일을 연결하세요</span>' : '이 브라우저에 저장됨<br>' + (days === 0 ? '오늘 백업함' : days + '일 전 백업');
+  }
+  $('side').innerHTML = `<div class="brand">Word<b>ly</b></div>` +
+    items.map(([k, t, i]) => `<button class="nav ${view === k ? 'on' : ''}" data-act="nav" data-v="${k}">${ic(i)}<span>${t}</span>${k === 'study' && n ? `<span class="badge">${n}</span>` : ''}</button>`).join('') +
+    `<div class="grow"></div><div class="sync">${sync}</div>`;
+}
+function setView(v) { view = v; if (v === 'study') S = null; window.scrollTo(0, 0); render(); }
+function render() { renderSide(); ({ home: rHome, add: rAdd, lib: rLib, study: rStudy, set: rSet })[view](); }
+const folderName = id => (DB.folders.find(f => f.id === id) || {}).name || '';
+const folderOpts = (sel, all) => (all ? `<option value="all">전체 폴더</option>` : '') + DB.folders.map(f => `<option value="${f.id}" ${f.id === sel ? 'selected' : ''}>${esc(f.name)}</option>`).join('');
+
+/* ================= 홈 ================= */
+function rHome() {
+  const q = queue('all'), total = DB.words.length;
+  const done = DB.words.filter(w => st(w) === 'done').length;
+  const todo = q.due.length + q.nw.length;
+  const L7 = [...Array(7)].map((_, i) => { const t = sod() - (6 - i) * DAY; const l = DB.log[dkey(t)] || { n: 0, r: 0 }; return { d: ['일', '월', '화', '수', '목', '금', '토'][new Date(t).getDay()], v: l.n + l.r, today: i === 6 }; });
+  const mx = Math.max(5, ...L7.map(x => x.v));
+  let h = `<h1>오늘의 학습</h1><p class="lead">${new Date().toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'long' })}</p>`;
+  if (DB.migrated) { h += `<div class="card" style="margin-bottom:14px;background:var(--pri-t);border-color:#c6d0ff">이전 버전 단어장에서 <b>${DB.migrated}개</b>를 가져왔어요. 폴더 '내 단어장'에 들어 있어요.</div>`; delete DB.migrated; save(); }
+  if (!total) {
+    h += `<div class="card empty"><h2>아직 단어가 없어요</h2><p>단어를 입력하면 뜻과 예문이 자동으로 채워져요.</p><button class="btn pri lg" data-act="nav" data-v="add">첫 단어 추가하기</button></div>`;
+  } else {
+    h += `<div class="card hero"><div class="sp"><h2>${todo ? `오늘 ${todo}개를 학습해요` : '오늘 할 일을 모두 마쳤어요'}</h2><p>${todo ? `복습 ${q.due.length}개 · 새 단어 ${q.nw.length}개` : '새 단어를 추가하거나, 연습 모드로 더 공부할 수 있어요.'}</p></div>
+      ${todo ? `<button class="btn lg" data-act="quick" data-scope="all">학습 시작</button>` : `<button class="btn lg" data-act="nav" data-v="study">연습하기</button>`}</div>`;
+    h += `<div class="grid g4" style="margin-bottom:14px">
+      <div class="card stat"><div class="n">${total}</div><div class="t">전체 단어</div></div>
+      <div class="card stat"><div class="n" style="color:var(--ok)">${done}</div><div class="t">외운 단어</div></div>
+      <div class="card stat"><div class="n">${DB.words.filter(w => w.state === 'new').length}</div><div class="t">아직 안 본 단어</div></div>
+      <div class="card stat"><div class="n" style="color:var(--warn)">${streak()}일</div><div class="t">연속 학습</div></div></div>`;
+    h += `<div class="card" style="margin-bottom:14px"><h2>최근 7일 학습량</h2><div class="week">${L7.map(x => `<div><i class="${x.today ? 'today' : ''}" style="height:${Math.max(4, x.v / mx * 62)}px"></i>${x.d}<br>${x.v}</div>`).join('')}</div></div>`;
+    h += `<div class="row" style="margin:20px 0 10px"><h2 style="margin:0">폴더</h2><div class="sp"></div><button class="btn sm" data-act="newfolder">폴더 추가</button></div><div class="grid g3">`;
+    h += DB.folders.map(f => {
+      const ws = DB.words.filter(w => w.folderId === f.id), c = { new: 0, learn: 0, review: 0, done: 0 };
+      ws.forEach(w => c[st(w)]++);
+      const t = ws.length || 1, dueN = queue(f.id).due.length;
+      return `<div class="card folder-card"><div class="row"><span class="nm sp">${esc(f.name)}</span><span class="hint">${ws.length}개</span></div>
+        <div class="bar"><i style="width:${c.done / t * 100}%;background:var(--ok)"></i><i style="width:${(c.review + c.learn) / t * 100}%;background:var(--pri)"></i></div>
+        <div class="hint">외움 ${c.done} · 학습 중 ${c.review + c.learn} · 새 ${c.new}${dueN ? ` · 오늘 복습 <b>${dueN}</b>` : ''}</div>
+        <div class="row"><button class="btn sm pri" data-act="quick" data-scope="${f.id}" ${ws.length ? '' : 'disabled'}>학습</button><button class="btn sm" data-act="openfolder" data-id="${f.id}">열기</button></div></div>`;
+    }).join('') + `</div>`;
+  }
+  $('main').innerHTML = h;
+}
+
+/* ================= 단어 추가 ================= */
+function rAdd() {
+  const d = A.draft;
+  let h = `<h1>단어 추가</h1><p class="lead">단어만 입력하면 한글 뜻과 예문이 자동으로 채워져요.</p>
+  <div class="card"><div class="row wrap"><div class="tabs"><button class="${A.mode === 'one' ? 'on' : ''}" data-act="addmode" data-m="one">하나씩</button><button class="${A.mode === 'bulk' ? 'on' : ''}" data-act="addmode" data-m="bulk">여러 개 한 번에</button></div><div class="sp"></div>
+  <span class="hint">저장할 폴더</span><select id="afolder" style="width:auto;min-width:150px">${folderOpts(DB.settings.lastFolder)}</select></div>`;
+  if (A.mode === 'one') {
+    h += `<div class="row" style="margin-top:16px"><input type="text" id="aq" placeholder="예: numbness, scrunched up" autocomplete="off" spellcheck="false"><button class="btn pri" id="ago" data-act="search" ${A.loading ? 'disabled' : ''}>${A.loading ? '찾는 중...' : '검색'}</button></div>
+    <div class="row" style="margin-top:12px"><button class="switch ${DB.settings.autoSave ? 'on' : ''}" data-act="toggle" data-k="autoSave" aria-label="바로 저장"></button><span class="hint">검색하면 확인 없이 바로 저장 (빠르게 많이 넣을 때)</span></div></div>`;
+  } else {
+    h += `<label class="l">한 줄에 단어 하나씩 붙여넣으세요 (뜻을 직접 적으려면 "단어 - 뜻")</label>
+    <textarea id="bulkta" rows="8" placeholder="grip\nendurance\nscrunched up - 움츠러든\nnumbness"></textarea>
+    <div class="row" style="margin-top:12px"><button class="btn pri" data-act="bulkgo" ${A.bulk && A.bulk.running ? 'disabled' : ''}>${A.bulk && A.bulk.running ? '추가하는 중...' : '자동으로 채워서 추가'}</button><span class="hint">한 번에 최대 60개까지 추천해요.</span></div></div>`;
+    if (A.bulk) h += `<div class="card" style="margin-top:14px"><h2>${A.bulk.items.filter(x => x.s !== '대기' && x.s !== '진행').length} / ${A.bulk.items.length} 처리됨</h2>${A.bulk.items.map(x => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><b class="sp">${esc(x.w)}</b><span class="hint ${x.warn ? 'warn' : ''}">${esc(x.s)}</span></div>`).join('')}</div>`;
+  }
+  if (A.mode === 'one' && d) {
+    h += `<div class="card" style="margin-top:14px"><div class="row wrap"><span class="d-word">${esc(d.word)}</span><span class="hint">${esc(d.phonetic)}</span><button class="icon-btn" data-act="say" data-w="${esc(d.word)}" aria-label="발음">${ic('vol')}</button></div>`;
+    if (d.notes.length) h += `<p class="hint warn" style="margin:8px 0 0">${esc(d.notes.join(' '))}</p>`;
+    h += `<div class="two"><div><label class="l">한글 뜻</label><input type="text" id="dko" value="${esc(d.ko)}">${d.altKo.length ? `<div class="chips" style="margin-top:6px">${d.altKo.map(a => `<button class="chip sug" data-act="addko" data-v="${esc(a)}">+ ${esc(a)}</button>`).join('')}</div>` : ''}</div>
+      <div><label class="l">품사</label><input type="text" id="dpos" value="${esc(d.pos)}"></div></div>
+      <label class="l">예문</label><textarea id="dex" rows="2">${esc(d.ex)}</textarea>
+      ${d.exList.length > 1 ? `<div class="chips" style="margin-top:6px">${d.exList.map(x => `<button class="chip sug" data-act="useex" data-v="${esc(x)}">${esc(x.length > 46 ? x.slice(0, 46) + '...' : x)}</button>`).join('')}</div>` : ''}
+      <label class="l">출처 · 메모 (선택)</label><input type="text" id="dnote" placeholder="예: TIME 11월호 p.22">
+      <div class="row" style="margin-top:18px"><button class="btn pri" data-act="savedraft">저장</button><button class="btn" data-act="cleardraft">취소</button></div></div>`;
+  }
+  if (A.recent.length) h += `<div class="card" style="margin-top:14px"><h2>방금 추가한 단어</h2>${A.recent.map(id => { const w = DB.words.find(x => x.id === id); return w ? `<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line)"><b>${esc(w.word)}</b><span class="hint sp">${esc(w.ko)}</span><span class="hint">${esc(folderName(w.folderId))}</span><button class="btn sm" data-act="editword" data-id="${w.id}">수정</button></div>` : ''; }).join('')}</div>`;
+  $('main').innerHTML = h;
+  const q = $('aq'); if (q) q.focus();
+}
+async function doSearch() {
+  const w = ($('aq').value || '').trim(); if (!w || A.loading) return;
+  DB.settings.lastFolder = $('afolder').value;
+  A.loading = true; A.draft = null; rAdd(); $('aq').value = w;
+  const d = await lookup(w); A.loading = false; d.picked = 0;
+  if (DB.settings.autoSave) { commit(d, '', DB.settings.lastFolder); A.draft = null; rAdd(); toast('"' + w + '" 저장했어요'); $('aq').focus(); return; }
+  A.draft = d; rAdd(); $('aq').value = w; $('dko').focus && 0;
+}
+function commit(o, note, folderId) {
+  const ex = DB.words.find(x => x.word.toLowerCase() === o.word.toLowerCase());
+  if (ex) { Object.assign(ex, { phonetic: o.phonetic, pos: o.pos, ko: o.ko, ex: o.ex, upd: Date.now() }); if (note) ex.note = note; A.recent.unshift(ex.id); toast('이미 있는 단어라 내용을 갱신했어요'); }
+  else { const w = mkWord({ folderId, word: o.word, phonetic: o.phonetic, pos: o.pos, ko: o.ko, ex: o.ex, note: note || '', upd: Date.now() }); DB.words.push(w); A.recent.unshift(w.id); }
+  A.recent = A.recent.slice(0, 6); save();
+}
+async function bulkAdd() {
+  const lines = ($('bulkta').value || '').split(/\n+/).map(s => s.trim()).filter(Boolean).slice(0, 60);
+  if (!lines.length) return;
+  const folderId = $('afolder').value; DB.settings.lastFolder = folderId;
+  const items = lines.map(l => { const m = l.split(/\s+[-–:]\s+|\t/); return { w: m[0].trim(), ko: (m[1] || '').trim(), s: '대기' }; });
+  A.bulk = { items, running: true }; rAdd(); $('bulkta').value = lines.join('\n');
+  let i = 0;
+  const worker = async () => {
+    while (i < items.length) {
+      const it = items[i++];
+      if (DB.words.some(x => x.word.toLowerCase() === it.w.toLowerCase())) { it.s = '이미 있어요'; continue; }
+      it.s = '진행';
+      try { const d = await lookup(it.w, it.ko); commit(d, '', folderId); it.s = d.ex ? '추가됨' : '추가됨 (예문 없음)'; it.warn = !d.ex || !d.ko; } catch (e) { it.s = '실패'; it.warn = true; }
+      if (view === 'add') { const ta = $('bulkta') ? $('bulkta').value : ''; rAdd(); if ($('bulkta')) $('bulkta').value = ta; }
+    }
+  };
+  await Promise.all([worker(), worker()]);
+  A.bulk.running = false; if (view === 'add') { const ta = $('bulkta') ? $('bulkta').value : ''; rAdd(); if ($('bulkta')) $('bulkta').value = ta; }
+  toast('추가를 마쳤어요');
+}
+
+/* ================= 단어장 ================= */
+function rLib() {
+  let ws = DB.words.filter(w => L.folder === 'all' || w.folderId === L.folder);
+  const counts = { all: ws.length, new: 0, learn: 0, review: 0, done: 0 }; ws.forEach(w => counts[st(w)]++);
+  if (L.status !== 'all') ws = ws.filter(w => st(w) === L.status);
+  const q = L.q.trim().toLowerCase();
+  if (q) ws = ws.filter(w => (w.word + ' ' + w.ko + ' ' + w.note + ' ' + w.ex).toLowerCase().includes(q));
+  ws.sort(L.sort === 'abc' ? (a, b) => a.word.localeCompare(b.word) : L.sort === 'due' ? (a, b) => (a.state === 'new' ? 9e15 : a.due) - (b.state === 'new' ? 9e15 : b.due) : (a, b) => b.created - a.created);
+  const f = DB.folders.find(x => x.id === L.folder);
+  let h = `<div class="row wrap"><h1 class="sp">단어장</h1><button class="btn" data-act="newfolder">폴더 추가</button><button class="btn pri" data-act="nav" data-v="add">단어 추가</button></div>
+  <div class="chips" style="margin:14px 0"><button class="chip ${L.folder === 'all' ? 'on' : ''}" data-act="lfolder" data-id="all">전체 ${DB.words.length}</button>${DB.folders.map(x => `<button class="chip ${L.folder === x.id ? 'on' : ''}" data-act="lfolder" data-id="${x.id}">${esc(x.name)} ${DB.words.filter(w => w.folderId === x.id).length}</button>`).join('')}</div>`;
+  if (f) h += `<div class="row" style="margin-bottom:12px"><span class="hint">폴더 관리</span><button class="btn sm" data-act="renamefolder" data-id="${f.id}">이름 바꾸기</button><button class="btn sm bad" data-act="delfolder" data-id="${f.id}">폴더 삭제</button></div>`;
+  h += `<div class="row wrap" style="margin-bottom:12px"><div style="flex:1;min-width:200px"><input type="text" id="lq" placeholder="단어, 뜻, 메모로 찾기" value="${esc(L.q)}"></div>
+    <select id="lsort" style="width:auto"><option value="new" ${L.sort === 'new' ? 'selected' : ''}>최근 추가순</option><option value="abc" ${L.sort === 'abc' ? 'selected' : ''}>알파벳순</option><option value="due" ${L.sort === 'due' ? 'selected' : ''}>복습 임박순</option></select></div>
+    <div class="chips" style="margin-bottom:14px">${[['all', '전체'], ['new', '새 단어'], ['learn', '학습 중'], ['review', '복습'], ['done', '외움']].map(([k, t]) => `<button class="chip ${L.status === k ? 'on' : ''}" data-act="lstatus" data-s="${k}">${t} ${counts[k]}</button>`).join('')}</div>`;
+  if (!ws.length) h += `<div class="card empty">${DB.words.length ? '조건에 맞는 단어가 없어요.' : '아직 저장한 단어가 없어요.'}</div>`;
+  else {
+    const shown = ws.slice(0, L.limit);
+    h += `<div class="card list">${shown.map(w => {
+      const s = st(w), open = L.open === w.id;
+      const due = w.state === 'new' ? '' : isDue(w) ? '오늘 복습' : Math.max(1, Math.round((w.due - sod()) / DAY)) + '일 뒤';
+      return `<div class="wrow" data-act="openrow" data-id="${w.id}"><input type="checkbox" data-act="sel" data-id="${w.id}" ${L.sel.has(w.id) ? 'checked' : ''}><div><span class="w">${esc(w.word)}</span><span class="pos">${esc(w.pos)}</span></div><div class="k">${esc(w.ko)}</div><div><span class="badge2 b-${s}">${STL[s]}</span></div><div class="due">${due}</div></div>` + (open ? editPanel(w) : '');
+    }).join('')}</div>`;
+    if (ws.length > L.limit) h += `<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-act="more">더 보기 (${ws.length - L.limit}개 남음)</button></div>`;
+  }
+  if (L.sel.size) h += `<div class="bulk"><b>${L.sel.size}개 선택</b><div class="sp"></div><select id="bmove">${folderOpts('')}</select><button class="btn sm" data-act="bmove">폴더로 이동</button><button class="btn sm" data-act="breset">학습 기록 초기화</button><button class="btn sm" data-act="bdel">삭제</button><button class="btn sm" data-act="bclear">선택 해제</button></div>`;
+  $('main').innerHTML = h;
+}
+function editPanel(w) {
+  return `<div class="wedit" id="ep"><div class="two"><div><label class="l">단어</label><input type="text" id="e_word" value="${esc(w.word)}"></div><div><label class="l">한글 뜻</label><input type="text" id="e_ko" value="${esc(w.ko)}"></div></div>
+  <div class="two"><div><label class="l">품사</label><input type="text" id="e_pos" value="${esc(w.pos)}"></div><div><label class="l">폴더</label><select id="e_folder">${folderOpts(w.folderId)}</select></div></div>
+  <label class="l">예문</label><textarea id="e_ex" rows="2">${esc(w.ex)}</textarea>
+  <label class="l">출처 · 메모</label><input type="text" id="e_note" value="${esc(w.note)}">
+  <div class="row" style="margin-top:14px"><button class="btn pri sm" data-act="saveedit" data-id="${w.id}">저장</button><button class="btn sm" data-act="say" data-w="${esc(w.word)}">발음</button><button class="btn sm bad" data-act="delword" data-id="${w.id}">삭제</button><span class="hint sp" style="text-align:right">간격 ${w.interval}일 · 난이도 ${w.ease.toFixed(1)} · 틀린 횟수 ${w.lapses}</span></div></div>`;
+}
+
+/* ================= 학습 ================= */
+function rStudy() {
+  if (!S) return rStudyStart();
+  const a = $('main');
+  if (S.i >= S.ids.length) {
+    const t = S.stats;
+    a.innerHTML = `<div class="studybox"><div class="card empty"><h1>학습을 마쳤어요</h1><p>${S.total}개를 학습했어요.<br>다시 ${t[1]} · 어려움 ${t[2]} · 알맞음 ${t[3]} · 쉬움 ${t[4]}</p>${S.practice ? '<p class="hint">연습 모드라서 복습 일정은 바뀌지 않았어요.</p>' : '<p class="hint">틀린 단어는 곧 다시 나오고, 쉬운 단어는 점점 늦게 나와요.</p>'}<div class="row" style="justify-content:center;margin-top:18px"><button class="btn pri" data-act="nav" data-v="home">홈으로</button><button class="btn" data-act="nav" data-v="study">다시 하기</button></div></div></div>`;
+    return;
+  }
+  const w = DB.words.find(x => x.id === S.ids[S.i]);
+  const pct = Math.round(S.i / S.ids.length * 100);
+  let h = `<div class="studybox"><div class="row"><button class="btn sm" data-act="nav" data-v="study">종료</button><div class="sp"></div><span class="hint">${S.i + 1} / ${S.ids.length} · ${esc(folderName(w.folderId))}</span></div><div class="prog" style="margin-top:10px"><i style="width:${pct}%"></i></div>`;
+  if (S.mode === 'card') {
+    if (!S.flip) h += `<div class="fcard" data-act="flip"><div class="big">${esc(w.word)}</div><div class="ph">${esc(w.phonetic)}</div><div class="row" style="margin-top:14px"><button class="icon-btn" data-act="say" data-w="${esc(w.word)}" aria-label="발음">${ic('vol')}</button></div><div class="hint" style="margin-top:26px">눌러서 뜻 보기 (스페이스바)</div></div>`;
+    else h += `<div class="fcard"><div class="hint" style="margin-bottom:6px">${esc(w.word)} ${esc(w.phonetic)}</div><div class="mean">${esc(w.ko)}</div>${w.pos ? `<div class="hint">${esc(w.pos)}</div>` : ''}${w.ex ? `<div class="ex">${hl(w.ex, w.word)}</div>` : ''}</div>
+      <div class="rate">${[1, 2, 3, 4].map(r => `<button class="r${r}" data-act="rate" data-r="${r}">${['다시', '어려움', '알맞음', '쉬움'][r - 1]}<small>${ivlText(ivl(w, r))}</small></button>`).join('')}</div>`;
+  } else if (S.mode === 'spell') {
+    const b = w.ex ? blankEx(w.ex, w.word) : '';
+    h += `<div class="fcard" style="cursor:default"><div class="hint">뜻을 보고 영어 단어를 써 보세요</div><div class="mean" style="margin-top:8px">${esc(w.ko)}</div>${w.pos ? `<div class="hint">${esc(w.pos)}</div>` : ''}${b ? `<div class="ex">${b}</div>` : ''}<div class="hint" style="margin-top:10px">첫 글자: ${esc(w.word[0])} · ${w.word.length}글자</div></div>
+      ${S.ans === null ? `<div class="row" style="margin-top:14px"><input type="text" id="sans" autocomplete="off" spellcheck="false" placeholder="영어 단어 입력"><button class="btn pri" data-act="check">확인</button></div>` :
+      `<div class="res ${S.ok ? 'ok' : 'no'}">${S.ok ? '정답이에요.' : '정답: ' + esc(w.word)}</div><div class="row" style="margin-top:12px"><button class="btn pri" data-act="next">다음</button><span class="hint">${esc(w.ex)}</span></div>`}`;
+  } else {
+    h += `<div class="fcard" style="cursor:default"><div class="big">${esc(w.word)}</div><div class="ph">${esc(w.phonetic)}</div><div class="row" style="margin-top:10px"><button class="icon-btn" data-act="say" data-w="${esc(w.word)}" aria-label="발음">${ic('vol')}</button></div>${w.ex ? `<div class="ex">${hl(w.ex, w.word)}</div>` : ''}</div>
+      <div class="opts">${S.opts.map((o, i) => `<button class="opt ${S.pick === null ? '' : o.ok ? 'right' : S.pick === i ? 'wrong' : ''}" data-act="choose" data-i="${i}" ${S.pick !== null ? 'disabled' : ''}>${esc(o.t)}</button>`).join('')}</div>
+      ${S.pick !== null ? `<div class="row" style="margin-top:12px"><button class="btn pri" data-act="next">다음</button></div>` : ''}`;
+  }
+  a.innerHTML = h + '</div>';
+  const si = $('sans'); if (si) si.focus();
+}
+function rStudyStart() {
+  const sc = ST.scope, q = queue(sc), ws = DB.words.filter(w => sc === 'all' || w.folderId === sc);
+  const n = ST.practice ? Math.min(30, ws.length) : q.due.length + q.nw.length;
+  let h = `<h1>학습</h1><p class="lead">복습 일정에 맞춰 오늘 볼 단어만 골라 드려요.</p>
+  <div class="card"><label class="l" style="margin-top:0">범위</label><select id="sscope">${DB.folders.length ? `<option value="all" ${sc === 'all' ? 'selected' : ''}>전체 폴더</option>` + DB.folders.map(f => { const x = queue(f.id); return `<option value="${f.id}" ${sc === f.id ? 'selected' : ''}>${esc(f.name)} (복습 ${x.due.length} · 새 ${x.nw.length})</option>`; }).join('') : ''}</select>
+  <label class="l">방식</label><div class="tabs">${[['card', '카드'], ['spell', '스펠링'], ['choice', '객관식']].map(([k, t]) => `<button class="${ST.mode === k ? 'on' : ''}" data-act="smode" data-m="${k}">${t}</button>`).join('')}</div>
+  <div class="row" style="margin-top:16px"><button class="switch ${ST.practice ? 'on' : ''}" data-act="spractice" aria-label="연습 모드"></button><span class="hint">연습 모드: 복습 일정에 반영하지 않고 자유롭게 연습 (최대 30개)</span></div>
+  <div class="row" style="margin-top:22px"><button class="btn pri lg" data-act="begin" ${n ? '' : 'disabled'}>${n ? n + '개 시작하기' : '지금 할 학습이 없어요'}</button></div></div>
+  <div class="card" style="margin-top:14px"><h2>복습 일정은 이렇게 돌아가요</h2><p class="hint" style="margin:0">카드를 보고 4단계로 평가하면, 잘 아는 단어는 1일 → 3일 → 1주 → 한 달처럼 간격이 늘어나고, 틀린 단어는 10분 뒤 다시 나와요. 하루에 볼 새 단어 수는 설정에서 정할 수 있어서 단어가 쌓여도 부담이 일정해요.</p></div>`;
+  $('main').innerHTML = h;
+}
+function beginSession() {
+  const sc = ST.scope; let ids;
+  if (ST.practice) ids = shuffle(DB.words.filter(w => sc === 'all' || w.folderId === sc)).slice(0, 30).map(w => w.id);
+  else { const q = queue(sc); ids = [...shuffle(q.due), ...q.nw].map(w => w.id); }
+  let mode = ST.mode;
+  if (mode === 'choice' && DB.words.filter(w => w.ko).length < 4) { mode = 'card'; toast('객관식은 단어가 4개 이상 필요해서 카드로 진행해요'); }
+  S = { ids, i: 0, mode, practice: ST.practice, total: ids.length, stats: { 1: 0, 2: 0, 3: 0, 4: 0 }, flip: false, ans: null, ok: false, pick: null, opts: [], seen: new Set() };
+  prep(); render();
+}
+function prep() {
+  S.flip = false; S.ans = null; S.pick = null;
+  if (S.i >= S.ids.length) return;
+  const w = DB.words.find(x => x.id === S.ids[S.i]);
+  if (S.mode === 'choice') {
+    const others = shuffle([...new Set(DB.words.filter(x => x.id !== w.id && x.ko && x.ko !== w.ko).map(x => x.ko))]).slice(0, 3);
+    S.opts = shuffle([{ t: w.ko, ok: true }, ...others.map(t => ({ t, ok: false }))]);
+  }
+}
+function rateCur(r) {
+  const w = DB.words.find(x => x.id === S.ids[S.i]);
+  S.stats[r]++;
+  if (!S.practice) {
+    if (!S.seen.has(w.id)) { const k = dkey(); const l = DB.log[k] = DB.log[k] || { n: 0, r: 0 }; if (w.state === 'new') l.n++; else l.r++; S.seen.add(w.id); }
+    schedule(w, r); save();
+  }
+  if (r === 1) { S.ids.push(w.id); }
+  S.i++; prep(); render();
+}
+
+/* ================= 설정 ================= */
+function rSet() {
+  const days = DB.meta.lastBackup ? Math.floor((Date.now() - DB.meta.lastBackup) / DAY) : null;
+  let fileInfo;
+  if (!FSA) fileInfo = `<p class="hint warn">이 브라우저는 파일 자동 저장을 지원하지 않아요. 크롬이나 엣지에서 열어 주세요. 아래 백업 파일 저장을 대신 사용하세요.</p>`;
+  else if (syncState === 'ok') fileInfo = `<p class="hint" style="color:var(--ok);font-weight:600">연결됨. 단어를 저장할 때마다 파일이 자동으로 갱신돼요.</p><div class="row wrap"><button class="btn" data-act="writenow">지금 저장</button><button class="btn" data-act="unlink">연결 해제</button></div>`;
+  else if (syncState === 'need') fileInfo = `<p class="hint warn">브라우저를 다시 열어서 파일 저장 권한이 풀렸어요. 한 번 눌러 주면 다시 이어져요.</p><button class="btn pri" data-act="reauth">다시 연결</button>`;
+  else fileInfo = `<p class="hint">단어장을 컴퓨터의 파일 하나에 자동으로 저장해요. 구글 드라이브나 OneDrive 폴더에 만들면 다른 기기에서도 이어 쓸 수 있어요.</p><div class="row wrap"><button class="btn pri" data-act="linknew">새 파일 만들어 연결</button><button class="btn" data-act="linkold">기존 백업 파일 연결</button></div>`;
+  const acct = SES ? `<div class="card" style="margin-bottom:14px"><h2>계정</h2><div class="row wrap"><div class="sp"><div><b>${esc(SES.nickname || SES.username)}</b> <span class="hint">@${esc(SES.username)}</span></div><div class="hint ${SYNC.state === 'error' ? 'warn' : ''}">${esc(syncText())}</div></div><button class="btn" data-act="syncnow">지금 동기화</button><button class="btn" data-act="logout">로그아웃</button></div></div>` : `<div class="card" style="margin-bottom:14px"><h2>계정</h2><p class="hint" style="margin-top:0">로그인하면 단어장이 서버에 저장돼서 다른 기기에서도 이어서 쓸 수 있어요.</p><button class="btn pri" data-act="gologin">로그인 / 회원가입</button></div>`;
+  $('main').innerHTML = `<h1>설정</h1><p class="lead">학습량과 데이터 보관 방법을 정해요.</p>${acct}
+  <div class="card"><h2>하루 학습량</h2>
+    <div class="setrow"><div class="sp"><div class="nm">하루 새 단어 수</div><div class="hint">이 수만큼만 새 단어가 하루에 나와서 단어가 쌓여도 부담이 일정해요.</div></div><input type="number" id="snew" min="0" max="200" value="${DB.settings.newPerDay}"></div>
+    <div class="setrow"><div class="sp"><div class="nm">하루 복습 상한</div><div class="hint">밀린 복습이 많을 때 하루에 볼 최대 개수예요.</div></div><input type="number" id="srev" min="10" max="500" value="${DB.settings.reviewCap}"></div></div>
+  <div class="card" style="margin-top:14px"><h2>파일 자동 저장</h2>${fileInfo}</div>
+  <div class="card" style="margin-top:14px"><h2>백업과 내보내기</h2><p class="hint" style="margin-top:0">${days === null ? '아직 백업 파일을 저장한 적이 없어요.' : days === 0 ? '오늘 백업했어요.' : days + '일 전에 백업했어요.'}</p>
+    <div class="row wrap"><button class="btn" data-act="exjson">백업 파일 저장 (JSON)</button><button class="btn" data-act="imjson">백업 파일 불러오기</button><button class="btn" data-act="excsv">엑셀용 CSV</button><button class="btn" data-act="extsv">Anki · Quizlet용 TSV</button></div>
+    <p class="hint" style="margin-bottom:0">TSV는 Anki와 Quizlet의 가져오기에 그대로 붙여 넣을 수 있는 형식(단어, 뜻, 예문)이에요.</p><input type="file" id="ifile" accept=".json,.csv,.tsv,.txt" style="display:none"></div>
+  <div class="card" style="margin-top:14px"><h2>단어 가져오기</h2><p class="hint" style="margin-top:0">"단어, 뜻" 또는 "단어 탭 뜻" 형태의 텍스트 파일(.csv, .tsv, .txt)을 선택한 폴더로 가져와요. Quizlet 내보내기 파일도 돼요.</p>
+    <div class="row wrap"><select id="ifolder" style="width:auto">${folderOpts(DB.settings.lastFolder)}</select><button class="btn" data-act="imtext">파일 선택</button></div></div>
+  <div class="card" style="margin-top:14px"><h2>초기화</h2><button class="btn bad" data-act="wipe">모든 단어와 기록 삭제</button></div>`;
+}
+function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); }
+function markBackup() { DB.meta.lastBackup = Date.now(); save(); }
+
+/* ================= 이벤트 ================= */
+const ACT = {
+  nav: el => setView(el.dataset.v),
+  say: el => speak(el.dataset.w),
+  quick: el => { ST.scope = el.dataset.scope; ST.practice = false; view = 'study'; beginSession(); },
+  newfolder: () => { const n = (prompt('새 폴더 이름') || '').trim(); if (!n) return; const f = { id: uid(), name: n }; DB.folders.push(f); DB.settings.lastFolder = f.id; save(); render(); },
+  openfolder: el => { L.folder = el.dataset.id; L.status = 'all'; L.q = ''; setView('lib'); },
+  /* 추가 */
+  addmode: el => { A.mode = el.dataset.m; rAdd(); },
+  search: () => doSearch(),
+  toggle: el => { DB.settings[el.dataset.k] = !DB.settings[el.dataset.k]; save(); render(); },
+  addko: el => { const v = $('dko').value.trim(); $('dko').value = v ? v + ', ' + el.dataset.v : el.dataset.v; },
+  useex: el => { $('dex').value = el.dataset.v; },
+  savedraft: () => {
+    const d = A.draft; const o = { word: d.word, phonetic: d.phonetic, pos: $('dpos').value.trim(), ko: $('dko').value.trim(), ex: $('dex').value.trim() };
+    if (!o.ko) { toast('한글 뜻을 채워 주세요'); return; }
+    commit(o, $('dnote').value.trim(), $('afolder').value); A.draft = null; rAdd(); toast('저장했어요');
+  },
+  cleardraft: () => { A.draft = null; rAdd(); },
+  bulkgo: () => bulkAdd(),
+  /* 단어장 */
+  lfolder: el => { L.folder = el.dataset.id; L.sel.clear(); L.open = null; L.limit = 80; rLib(); },
+  lstatus: el => { L.status = el.dataset.s; L.limit = 80; rLib(); },
+  more: () => { L.limit += 80; rLib(); },
+  openrow: (el, e) => { if (e.target.closest('input')) return; L.open = L.open === el.dataset.id ? null : el.dataset.id; rLib(); },
+  sel: (el) => { el.checked ? L.sel.add(el.dataset.id) : L.sel.delete(el.dataset.id); rLib(); },
+  editword: el => { L.folder = 'all'; L.status = 'all'; L.q = ''; L.open = el.dataset.id; setView('lib'); },
+  saveedit: el => {
+    const w = DB.words.find(x => x.id === el.dataset.id);
+    Object.assign(w, { word: $('e_word').value.trim() || w.word, ko: $('e_ko').value.trim(), pos: $('e_pos').value.trim(), folderId: $('e_folder').value, ex: $('e_ex').value.trim(), note: $('e_note').value.trim(), upd: Date.now() });
+    save(); L.open = null; rLib(); toast('저장했어요');
+  },
+  delword: el => { const w = DB.words.find(x => x.id === el.dataset.id); if (confirm('"' + w.word + '"을(를) 삭제할까요?')) { DB.words = DB.words.filter(x => x !== w); L.open = null; save(); rLib(); } },
+  renamefolder: el => { const f = DB.folders.find(x => x.id === el.dataset.id); const n = (prompt('폴더 이름', f.name) || '').trim(); if (n) { f.name = n; save(); rLib(); } },
+  delfolder: el => {
+    if (DB.folders.length < 2) { toast('폴더는 최소 하나가 필요해요'); return; }
+    const f = DB.folders.find(x => x.id === el.dataset.id); const n = DB.words.filter(w => w.folderId === f.id).length;
+    if (!confirm('폴더 "' + f.name + '"을(를) 삭제할까요?' + (n ? '\n안에 있는 단어 ' + n + '개는 다른 폴더로 옮겨져요.' : ''))) return;
+    DB.folders = DB.folders.filter(x => x !== f); DB.words.forEach(w => { if (w.folderId === f.id) w.folderId = DB.folders[0].id; });
+    if (DB.settings.lastFolder === f.id) DB.settings.lastFolder = DB.folders[0].id; L.folder = 'all'; save(); rLib();
+  },
+  bmove: () => { const id = $('bmove').value; DB.words.forEach(w => { if (L.sel.has(w.id)) w.folderId = id; }); L.sel.clear(); save(); rLib(); toast('옮겼어요'); },
+  breset: () => { if (!confirm('선택한 단어를 새 단어 상태로 되돌릴까요?')) return; DB.words.forEach(w => { if (L.sel.has(w.id)) Object.assign(w, { state: 'new', interval: 0, reps: 0, lapses: 0, ease: 2.5, due: 0 }); }); L.sel.clear(); save(); rLib(); },
+  bdel: () => { if (!confirm(L.sel.size + '개를 삭제할까요?')) return; DB.words = DB.words.filter(w => !L.sel.has(w.id)); L.sel.clear(); save(); rLib(); },
+  bclear: () => { L.sel.clear(); rLib(); },
+  /* 학습 */
+  smode: el => { ST.mode = el.dataset.m; rStudy(); },
+  spractice: () => { ST.practice = !ST.practice; rStudy(); },
+  begin: () => beginSession(),
+  flip: () => { S.flip = true; render(); },
+  rate: el => rateCur(+el.dataset.r),
+  check: () => {
+    const w = DB.words.find(x => x.id === S.ids[S.i]); const v = ($('sans').value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    if (!v) return; S.ans = v; S.ok = v === w.word.toLowerCase().replace(/\s+/g, ' ');
+    markResult(w, S.ok); render();
+  },
+  choose: el => { const i = +el.dataset.i; const w = DB.words.find(x => x.id === S.ids[S.i]); S.pick = i; markResult(w, S.opts[i].ok); render(); },
+  next: () => { S.i++; prep(); render(); },
+  /* 계정 */
+  lgmode: el => { LG.mode = el.dataset.m; LG.msg = ''; rLogin(); },
+  lgsubmit: () => lgSubmit(),
+  guest: () => { GUEST = true; try { localStorage.setItem(GUESTKEY, '1'); } catch (e) {} enterApp(); },
+  gologin: () => { LG.mode = 'login'; showLogin(''); },
+  syncnow: () => { syncNow(); toast('동기화를 시작했어요'); },
+  logout: async () => {
+    if (!confirm('로그아웃할까요?\n이 기기에 있는 단어장 사본은 지워지고, 서버에 저장된 내용은 그대로 남아요.')) return;
+    if (DB.meta.dirty) await syncNow();
+    if (DB.meta.dirty) { if (!confirm('아직 서버에 올리지 못한 변경이 있어요. 그래도 로그아웃하면 그 변경은 사라져요.')) return; }
+    SES = null; saveSes(); DB = defaultDB(); persistLocal(); LG.mode = 'login'; showLogin('로그아웃했어요.');
+  },
+  /* 설정 */
+  linknew: () => linkNew(), linkold: () => linkExisting(), reauth: () => reauth(), unlink: () => unlink(), writenow: async () => { await writeFile(); toast('저장했어요'); },
+  exjson: () => { download('word-book-backup-' + dkey() + '.json', JSON.stringify(DB, null, 2), 'application/json'); markBackup(); render(); toast('백업 파일을 저장했어요'); },
+  imjson: () => { $('ifile').dataset.kind = 'json'; $('ifile').click(); },
+  imtext: () => { $('ifile').dataset.kind = 'text'; $('ifile').click(); },
+  excsv: () => { const q = s => '"' + String(s || '').replace(/"/g, '""') + '"'; download('word-book.csv', '\ufeff' + ['폴더,단어,품사,발음,뜻,예문,메모', ...DB.words.map(w => [folderName(w.folderId), w.word, w.pos, w.phonetic, w.ko, w.ex, w.note].map(q).join(','))].join('\r\n'), 'text/csv'); },
+  extsv: () => { const c = s => String(s || '').replace(/[\t\r\n]+/g, ' '); download('word-book.tsv', DB.words.map(w => [w.word, w.ko + (w.pos ? ' (' + w.pos + ')' : ''), w.ex].map(c).join('\t')).join('\n'), 'text/tab-separated-values'); },
+  wipe: () => { if (confirm('모든 단어와 학습 기록을 삭제할까요?\n되돌릴 수 없어요. 먼저 백업 파일을 저장하는 걸 권해요.') && confirm('정말 삭제할까요?')) { DB = defaultDB(); save(); render(); toast('초기화했어요'); } }
+};
+function markResult(w, ok) {
+  const r = ok ? 3 : 1; S.stats[r]++;
+  if (!S.practice) { if (!S.seen.has(w.id)) { const k = dkey(); const l = DB.log[k] = DB.log[k] || { n: 0, r: 0 }; if (w.state === 'new') l.n++; else l.r++; S.seen.add(w.id); } schedule(w, r); save(); }
+  if (!ok) S.ids.push(w.id);
+}
+document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el || el.disabled) return; const f = ACT[el.dataset.act]; if (f) f(el, e); });
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'afolder') DB.settings.lastFolder = t.value;
+  if (t.id === 'lsort') { L.sort = t.value; rLib(); }
+  if (t.id === 'sscope') { ST.scope = t.value; rStudy(); }
+  if (t.id === 'snew') { DB.settings.newPerDay = Math.max(0, +t.value || 0); save(); renderSide(); }
+  if (t.id === 'srev') { DB.settings.reviewCap = Math.max(10, +t.value || 100); save(); }
+  if (t.id === 'ifile') readImport(t);
+});
+document.addEventListener('input', e => { if (e.target.id === 'lq') { L.q = e.target.value; const p = e.target.selectionStart; rLib(); const n = $('lq'); n.focus(); n.setSelectionRange(p, p); } });
+document.addEventListener('keydown', e => {
+  const tg = e.target;
+  if (e.key === 'Enter') { if (/^lg_/.test(tg.id)) { lgSubmit(); return; } if (tg.id === 'aq') doSearch(); else if (tg.id === 'sans') ACT.check(); else if (view === 'study' && S && (S.ans !== null || S.pick !== null) && S.mode !== 'card' && tg.tagName !== 'BUTTON') ACT.next(); return; }
+  if (view === 'study' && S && S.i < S.ids.length && S.mode === 'card' && !/INPUT|TEXTAREA|SELECT/.test(tg.tagName)) {
+    if (e.key === ' ') { e.preventDefault(); if (!S.flip) { S.flip = true; render(); } }
+    else if (S.flip && '1234'.includes(e.key)) rateCur(+e.key);
+  }
+});
+async function readImport(inp) {
+  const f = inp.files[0]; if (!f) return; const txt = await f.text(); inp.value = '';
+  try {
+    if (inp.dataset.kind === 'json') {
+      const d = JSON.parse(txt); if (!Array.isArray(d.words)) throw 0;
+      if (!confirm('백업 파일의 단어 ' + d.words.length + '개를 불러와 현재 단어장에 합칠까요?\n이미 있는 단어는 건너뛰어요.')) return;
+      const ids = new Set(DB.folders.map(x => x.id)); (d.folders || []).forEach(x => { if (!ids.has(x.id)) DB.folders.push(x); });
+      let n = 0; d.words.forEach(w => { if (!DB.words.some(x => x.word.toLowerCase() === (w.word || '').toLowerCase())) { const nw = mkWord(w); delete nw.def; delete nw.exKo; DB.words.push(nw); n++; } });
+      Object.assign(DB.log, Object.fromEntries(Object.entries(d.log || {}).filter(([k]) => !DB.log[k])));
+      save(); render(); toast(n + '개를 불러왔어요');
+    } else {
+      const fid = $('ifolder').value; let n = 0;
+      txt.split(/\r?\n/).forEach(line => {
+        const m = line.split(/\t|,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(s => s.replace(/^"|"$/g, '').trim()); if (!m[0] || !m[1]) return;
+        if (DB.words.some(x => x.word.toLowerCase() === m[0].toLowerCase())) return;
+        DB.words.push(mkWord({ folderId: fid, word: m[0], ko: m[1], ex: m[2] || '' })); n++;
+      });
+      save(); render(); toast(n + '개를 가져왔어요');
+    }
+  } catch (e) { toast('파일을 읽지 못했어요'); }
+}
+window.addEventListener('beforeunload', () => { try { localStorage.setItem(KEY2, JSON.stringify(DB)); } catch (e) {} });
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && SES && !document.body.classList.contains('locked')) syncNow(); });
+if (!SES && !GUEST) showLogin(); else { render(); initSync(); syncNow(); }
+</script>
+</body>
+</html>
